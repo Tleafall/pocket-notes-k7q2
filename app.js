@@ -485,12 +485,11 @@
   const typeIcon = (b) => b.video ? "🎬" : b.type === "提問" ? "💭" : b.type === "照片" ? "📷" : b.type.startsWith("語音") ? "🎙️"
     : b.type === "長信" ? "✉️" : b.type === "小遊戲" ? "🎮" : "💬";
   // 讓他在營區看到訊息就知道是哪一盒：盒號、打開日期、系列、類型和開頭幾個字
-  function boxLine(box) {
-    return `${typeIcon(box)} ${box.hidden ? "✨隱藏款・" : ""}${boxTitle(box)}・${box.type}｜${box.tag}`;
-  }
+  const boxKind = (box) => box.kind === "special" ? `特別日：${box.name}` : box.kind === "mood" ? box.series : "週三盒";
+  const clock = (t) => `${t.getMonth() + 1}/${t.getDate()}（${WEEK[t.getDay()]}）${String(t.getHours()).padStart(2, "0")}:${String(t.getMinutes()).padStart(2, "0")}`;
+  const boxLine = (box) => `${typeIcon(box)} ${box.video ? "影片" : box.type}｜${box.topic || box.tag}`;
   function boxMessage(box) {
-    const t = new Date(state.opened[box.id]);
-    return `🎁 第 ${box.id} 盒・${t.getMonth() + 1}/${t.getDate()}（${WEEK[t.getDay()]}）打開的\n${boxLine(box)}\n`;
+    return `🎁 她打開了第 ${box.id} 盒（${boxKind(box)}）\n📅 ${clock(new Date(state.opened[box.id]))}\n${boxLine(box)}\n`;
   }
   const replyButton = (box) => lineLink(`${boxMessage(box)}\n`, "用 LINE 回你一句");
   function todayButton() {
@@ -498,7 +497,7 @@
     const list = data.boxes.filter((b) => b.id in state.opened && S.dayKey(new Date(state.opened[b.id])) === today)
       .sort((a, b) => state.opened[a.id] - state.opened[b.id]);
     if (!list.length) return null;
-    return lineLink(`🎁 我今天開了 ${list.length} 盒\n${list.map((b) => `第 ${b.id} 盒 ${boxLine(b)}`).join("\n")}\n\n`,
+    return lineLink(`🎁 她今天開了 ${list.length} 盒\n${list.map((b) => `第 ${b.id} 盒（${boxKind(b)}）${clock(new Date(state.opened[b.id])).split("）")[1]} ${boxLine(b)}`).join("\n")}\n\n`,
       `用 LINE 告訴他今天開的（${list.length} 盒）`);
   }
 
