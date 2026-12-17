@@ -1,5 +1,5 @@
 // 由 tools/build.py 填入版本與檔案清單
-const VERSION = "ce7351d93168";
+const VERSION = "6ec9f255ff27";
 const SHELL = ["./", "app.js", "data/manifest.bin", "data/meta.json", "fx.js", "gift.js", "icon-180.png", "icon-512.png", "index.html", "manifest.webmanifest", "schedule.js", "style.css"];
 const SHELL_CACHE = `shell-${VERSION}`;
 const MEDIA_CACHE = "media-v1"; // 媒體檔名跟著內容變，所以可以一直沿用
